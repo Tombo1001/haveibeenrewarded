@@ -1,0 +1,887 @@
+/* The scene is a supermarket checkout: a black conveyor belt, the yellow
+   divider bar, a wallet left on the belt, and the till's customer display. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("fonts/martian-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Doto";
+  src: url("fonts/doto.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --belt: #131415;
+  --belt-rib: #1b1c1e;
+  --ink: #f2eee5;
+  --ink-soft: #c2bcae;
+  --ticket: #ffd60a;
+  --ticket-deep: #d9a900;
+  --ticket-ink: #15140f;
+  --paper: #f5f2e8;
+  --paper-ink: #1c1b18;
+  --vfd: #74f5d6;
+  --leather: #7b4a26;
+  --leather-dark: #42230f;
+  --thread: #e2bd84;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Martian Mono", ui-monospace, Menlo, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --hide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='turbulence' baseFrequency='.035 .05' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .42 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23h)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: var(--belt);
+  color-scheme: dark;
+  scrollbar-color: #6b5334 var(--belt);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.075), transparent 62%),
+    var(--grain),
+    repeating-linear-gradient(90deg, var(--belt-rib) 0 2px, var(--belt) 2px 7px);
+  background-blend-mode: normal, soft-light, normal;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--ticket); color: var(--ticket-ink); }
+
+a {
+  color: var(--ticket);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--ticket);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ---------- checkout rail and divider bar ---------- */
+
+.rail {
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #a9adb1, #6d7175 55%, #3b3e41);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.top {
+  width: min(1100px, 100% - 3rem);
+  margin: 0 auto;
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.divider {
+  container-type: inline-size;
+  position: relative;
+  rotate: -1.1deg;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    #fff0a0 0%,
+    var(--ticket) 14%,
+    var(--ticket) 52%,
+    var(--ticket-deep) 78%,
+    #9d7a00 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.25),
+    0 18px 22px -10px rgba(0, 0, 0, 0.85),
+    0 3px 5px rgba(0, 0, 0, 0.5);
+}
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.2cqw;
+  background: linear-gradient(180deg, #4a4a4a, #1c1c1c 60%, #050505);
+}
+.divider::before { left: 0; border-radius: 10px 0 0 10px; }
+.divider::after { right: 0; border-radius: 0 10px 10px 0; }
+
+.divider__text {
+  margin: 0;
+  padding: 1.7cqw 3.5cqw 1.5cqw;
+  font-size: 6.15cqw;
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 1;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ticket-ink);
+}
+
+.lede {
+  max-width: 58ch;
+  margin: clamp(1.4rem, 3vw, 2.2rem) auto 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---------- the cards themselves ---------- */
+
+.theme-tesco { --c1: #0b57ad; --c2: #e5242f; --c-ink: #fff; }
+.theme-sainsburys { --c1: #4b1f79; --c2: #f06c00; --c-ink: #fff; }
+.theme-range { --c1: #17243f; --c2: #f58220; --c-ink: #fff; }
+.theme-homebase { --c1: #0d7541; --c2: #f7a51c; --c-ink: #fff; }
+.theme-wilko { --c1: #cf1420; --c2: #ffffff; --c-ink: #fff; }
+.theme-travelodge { --c1: #1b2350; --c2: #ffd166; --c-ink: #fff; }
+.theme-mag { --c1: #46525a; --c2: #f4f1e6; --c-ink: #fff; }
+.theme-coop { --c1: #0b7ba3; --c2: #ffd166; --c-ink: #fff; }
+.theme-mands { --c1: #181c1a; --c2: #c3dd3f; --c-ink: #fff; }
+
+.cardbox {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.586;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4.2cqw;
+  color: var(--c-ink);
+  background: linear-gradient(155deg, color-mix(in oklab, var(--c1), white 9%), var(--c1) 45%, color-mix(in oklab, var(--c1), black 22%));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 1.2cqw 2.4cqw -0.6cqw rgba(0, 0, 0, 0.55);
+  font-family: var(--sans);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.card__brand {
+  position: absolute;
+  left: 6cqw;
+  top: 5.6cqw;
+  font-size: 11.5cqw;
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.card__scheme {
+  position: absolute;
+  right: 6cqw;
+  top: 7cqw;
+  font-size: 3.7cqw;
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.card__number {
+  position: absolute;
+  left: 6cqw;
+  bottom: 17.2cqw;
+  font-family: var(--mono);
+  font-stretch: 85%;
+  font-size: 5.1cqw;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: color-mix(in oklab, var(--c-ink), var(--c1) 12%);
+  text-shadow:
+    0 -0.18cqw 0 rgba(255, 255, 255, 0.4),
+    0 0.3cqw 0.3cqw rgba(0, 0, 0, 0.55);
+}
+.card__holder {
+  position: absolute;
+  left: 6cqw;
+  bottom: 11.2cqw;
+  font-size: 3.3cqw;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.card__slogan {
+  position: absolute;
+  left: 6cqw;
+  bottom: 5.2cqw;
+  font-size: 3.5cqw;
+  font-style: italic;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--c-ink), var(--c1) 18%);
+}
+.card__barcode {
+  position: absolute;
+  right: 6cqw;
+  bottom: 5.4cqw;
+  width: 21cqw;
+  height: 9.5cqw;
+  border: 1.1cqw solid #fff;
+  border-radius: 0.8cqw;
+  background:
+    repeating-linear-gradient(90deg, #111 0 0.5cqw, #fff 0.5cqw 0.9cqw, #111 0.9cqw 1.2cqw, #fff 1.2cqw 2.1cqw, #111 2.1cqw 3cqw, #fff 3cqw 3.4cqw);
+}
+.card__sticker {
+  position: absolute;
+  right: 4.5cqw;
+  top: 21cqw;
+  max-width: 46cqw;
+  padding: 1.7cqw 2.6cqw 1.5cqw;
+  rotate: -6deg;
+  background: var(--ticket);
+  color: var(--ticket-ink);
+  font-size: 4.5cqw;
+  font-weight: 900;
+  font-stretch: 66%;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 0.7cqw 1.2cqw -0.2cqw rgba(0, 0, 0, 0.5);
+}
+.card__sticker small {
+  display: block;
+  margin-top: 0.7cqw;
+  font-size: 2.7cqw;
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: 0.12em;
+}
+
+/* one drawn mark per card, none of them a real logo */
+.theme-tesco.card::before {
+  left: 6cqw;
+  top: 19.5cqw;
+  width: 34cqw;
+  height: 2.3cqw;
+  background: repeating-linear-gradient(90deg, var(--c2) 0 5.2cqw, transparent 5.2cqw 7.2cqw);
+}
+.theme-sainsburys.card::before {
+  right: -17cqw;
+  top: -33cqw;
+  width: 62cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c2);
+}
+.theme-range.card::before {
+  inset: 0 0 auto 0;
+  height: 3.6cqw;
+  background: linear-gradient(180deg, var(--c2) 0 62%, transparent 62% 80%, var(--c2) 80%);
+}
+.theme-homebase.card::before {
+  right: 3cqw;
+  bottom: -30cqw;
+  width: 44cqw;
+  aspect-ratio: 1;
+  rotate: 45deg;
+  border: 3.4cqw solid color-mix(in oklab, var(--c1), white 16%);
+}
+.theme-wilko.card::before {
+  right: -14cqw;
+  top: -14cqw;
+  width: 56cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 4cqw, rgba(255, 255, 255, 0.12) 4cqw 6cqw);
+}
+/* a hotel front at night: three floors of windows, three with the light on */
+.theme-travelodge.card::before {
+  left: 6cqw;
+  top: 20.4cqw;
+  width: 33.6cqw;
+  height: 13.4cqw;
+  background:
+    linear-gradient(var(--c2), var(--c2)) 4.4cqw 0 / 4.4cqw 5cqw no-repeat,
+    linear-gradient(var(--c2), var(--c2)) 17.6cqw 5cqw / 4.4cqw 5cqw no-repeat,
+    linear-gradient(var(--c2), var(--c2)) 26.4cqw 10cqw / 4.4cqw 5cqw no-repeat,
+    rgba(255, 255, 255, 0.15);
+  -webkit-mask-image:
+    repeating-linear-gradient(90deg, #000 0 2.8cqw, transparent 2.8cqw 4.4cqw),
+    repeating-linear-gradient(180deg, #000 0 3.4cqw, transparent 3.4cqw 5cqw);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-linear-gradient(90deg, #000 0 2.8cqw, transparent 2.8cqw 4.4cqw),
+    repeating-linear-gradient(180deg, #000 0 3.4cqw, transparent 3.4cqw 5cqw);
+  mask-composite: intersect;
+}
+/* painted parking bays */
+.theme-mag.card::before {
+  left: 8cqw;
+  top: 20.4cqw;
+  width: 29.1cqw;
+  height: 12.6cqw;
+  transform: skewX(-18deg);
+  border-top: 0.7cqw solid color-mix(in oklab, var(--c2), transparent 35%);
+  background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--c2), transparent 35%) 0 0.7cqw, transparent 0.7cqw 7.1cqw);
+}
+/* the pound it costs to join */
+.theme-coop.card::before {
+  content: "£1";
+  left: 6cqw;
+  top: 20cqw;
+  width: 14cqw;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1.1cqw solid var(--c2);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.9cqw color-mix(in oklab, var(--c2), transparent 70%);
+  color: var(--c2);
+  font-size: 6cqw;
+  font-weight: 900;
+  font-stretch: 80%;
+  line-height: 1;
+}
+/* one spark */
+.theme-mands.card::before {
+  left: 6.5cqw;
+  top: 20cqw;
+  width: 13.5cqw;
+  aspect-ratio: 1;
+  background: var(--c2);
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+}
+.theme-mag .card__brand { font-size: 9.6cqw; top: 6.4cqw; }
+.theme-sainsburys .card__brand { font-size: 10.2cqw; top: 6.2cqw; }
+.theme-range .card__brand { top: 7.4cqw; }
+.theme-range .card__scheme { top: 8.8cqw; }
+.theme-wilko .card__brand { font-stretch: 100%; font-weight: 800; letter-spacing: -0.04em; }
+
+/* ---------- the receipt ---------- */
+
+.receiptbox {
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+}
+.receipt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 3.2cqw 4.4cqw 2.8cqw;
+  border-radius: 0.5cqw;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.07)),
+    var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--mono);
+  font-stretch: 78%;
+  font-size: 2.85cqw;
+  font-weight: 450;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1cqw 2cqw -0.6cqw rgba(0, 0, 0, 0.5);
+}
+.receipt__store {
+  font-size: 1.5em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+  text-align: center;
+}
+.receipt__where { text-align: center; }
+.receipt__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+}
+.receipt__rule {
+  height: 0;
+  margin: 0.55em 0;
+  border: 0;
+  border-top: 1px dashed rgba(28, 27, 24, 0.55);
+}
+.receipt__rows { margin: 0; padding: 0; list-style: none; }
+.receipt__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8ch;
+}
+.receipt__row::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  min-width: 1ch;
+  border-bottom: 1px dotted rgba(28, 27, 24, 0.5);
+  translate: 0 -0.3em;
+}
+.receipt__row > :first-child { order: 0; }
+.receipt__row > :last-child { order: 2; white-space: nowrap; }
+.status--taken {
+  padding: 0 0.7ch;
+  background: var(--paper-ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.status--maybe { font-weight: 700; }
+.status--kept { color: #55524a; }
+.receipt__foot {
+  margin-top: auto;
+  padding-top: 0.5em;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+/* ---------- desktop: leather wallet and flick-book ---------- */
+
+.desk { padding-top: clamp(2rem, 4.5vw, 3.6rem); }
+
+.wallet {
+  container-type: inline-size;
+  width: min(1100px, 100% - 3rem);
+  margin: 0 auto;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.wallet.is-dragging { cursor: grabbing; }
+
+.wallet__stage {
+  perspective: 150cqw;
+  perspective-origin: 50% 10%;
+}
+.wallet__body {
+  position: relative;
+  height: 35.4cqw;
+  transform-style: preserve-3d;
+  transform: rotateX(16deg);
+}
+
+.wallet__leather {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.6cqw;
+  background:
+    linear-gradient(90deg, transparent 46.5%, rgba(0, 0, 0, 0.4) 49.4%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.4) 50.6%, transparent 53.5%),
+    var(--hide),
+    var(--grain),
+    radial-gradient(90% 120% at 28% 12%, #9a6233 0%, var(--leather) 42%, var(--leather-dark) 100%);
+  background-blend-mode: normal, multiply, overlay, normal;
+  box-shadow:
+    inset 0 0.25cqw 0 rgba(255, 214, 160, 0.28),
+    inset 0 -0.5cqw 0.9cqw rgba(0, 0, 0, 0.55),
+    inset 0 0 5cqw rgba(0, 0, 0, 0.35),
+    0 3.4cqw 4.6cqw -1.6cqw rgba(0, 0, 0, 0.9),
+    0 0.8cqw 1.1cqw rgba(0, 0, 0, 0.55);
+}
+/* stitching */
+.wallet__leather::before {
+  content: "";
+  position: absolute;
+  inset: 0.95cqw;
+  border: 0.17cqw dashed color-mix(in oklab, var(--thread), transparent 25%);
+  border-radius: 1.9cqw;
+  filter: drop-shadow(0 0.08cqw 0 rgba(0, 0, 0, 0.6));
+}
+/* maker's stamp, debossed */
+.wallet__leather::after {
+  content: "REAL HIDE \00B7  FAKE LOYALTY";
+  position: absolute;
+  right: 3.4cqw;
+  bottom: 1.5cqw;
+  font-size: 0.9cqw;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: rgba(24, 10, 2, 0.9);
+  text-shadow: 0 0.08cqw 0 rgba(255, 210, 160, 0.42);
+}
+
+.wallet__spine {
+  position: absolute;
+  left: calc(50% - 0.55cqw);
+  top: 3.35cqw;
+  width: 1.1cqw;
+  height: 28.7cqw;
+  border-radius: 0.5cqw;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.08));
+  transform: translateZ(0.3cqw);
+}
+
+.leaf {
+  position: absolute;
+  left: 50%;
+  top: 3.35cqw;
+  width: 44cqw;
+  height: 28.7cqw;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.3, 0.1, 0.15, 1);
+}
+.leaf.is-held { transition: none; }
+
+.face {
+  position: absolute;
+  inset: 0;
+  padding: 1.3cqw;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0 1.3cqw 1.3cqw 0;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.09) 45%, rgba(255, 255, 255, 0.17));
+  box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.3);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face--back {
+  transform: rotateY(180deg);
+  border-radius: 1.3cqw 0 0 1.3cqw;
+}
+/* the sheen on the plastic sleeve */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.2) 39%, rgba(255, 255, 255, 0.03) 47%, transparent 58%),
+    linear-gradient(112deg, transparent 70%, rgba(255, 255, 255, 0.1) 76%, transparent 82%);
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.6vw, 1.25rem);
+  margin-top: clamp(2rem, 3.4vw, 2.75rem);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(242, 238, 229, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.arrow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arrow:hover:not(:disabled) { background: rgba(242, 238, 229, 0.1); border-color: var(--ink); }
+.arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* a strip about six names wide; the rest scroll, and the current name is kept in view */
+.tabs {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  min-width: 0;
+  max-width: 39rem;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs.more-start { --fade-start: 2.75rem; }
+.tabs.more-end { --fade-end: 2.75rem; }
+.tab {
+  flex: none;
+  white-space: nowrap;
+  padding: 0.5rem 0.85rem 0.45rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 800;
+  font-stretch: 72%;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.2s, background-color 0.2s;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-current="true"] { background: var(--ticket); color: var(--ticket-ink); }
+
+/* ---------- phone: card slots ---------- */
+
+.phone { display: none; }
+
+.slots {
+  position: relative;
+  padding: 26px 18px 22px;
+  border-radius: 22px;
+  background:
+    var(--hide),
+    var(--grain),
+    radial-gradient(120% 100% at 25% 0%, #9a6233 0%, var(--leather) 45%, var(--leather-dark) 100%);
+  background-blend-mode: multiply, overlay, normal;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 214, 160, 0.28),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.5),
+    0 26px 30px -14px rgba(0, 0, 0, 0.9),
+    0 6px 8px rgba(0, 0, 0, 0.5);
+}
+.slots::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed color-mix(in oklab, var(--thread), transparent 25%);
+  border-radius: 15px;
+  pointer-events: none;
+}
+.slot {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+/* the pocket edge each card sits behind */
+.slot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  border-top: 1px solid rgba(20, 8, 0, 0.85);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent);
+  box-shadow: 0 -1px 0 rgba(255, 214, 160, 0.16);
+  pointer-events: none;
+}
+.slot__card {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 10px;
+  bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 7px 14px 0;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c1), white 10%), var(--c1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--c-ink);
+  filter: brightness(0.78) saturate(0.9);
+  transition: translate 0.45s var(--ease-out), padding-bottom 0.45s var(--ease-out), filter 0.3s;
+}
+/* more than five cards: five pockets show, and the stack rolls round with the chosen card in the middle */
+.slots__rail { position: relative; }
+.slots__rail.is-loop { height: 230px; overflow: hidden; }
+.slots__rail.is-loop .slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s;
+}
+.slots__rail.is-loop .slot.is-away { opacity: 0; pointer-events: none; }
+.slot__name { font-size: 1.2rem; font-weight: 900; font-stretch: 72%; line-height: 1; }
+.slot__scheme { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.slot[aria-pressed="true"] .slot__card { translate: 0 -10px; padding-bottom: 10px; bottom: -1px; filter: none; }
+
+.pulled { margin-top: 26px; touch-action: pan-y; }
+.pulled__inner { animation: pull 0.5s var(--ease-out); }
+@keyframes pull {
+  from { translate: 0 -34px; opacity: 0.3; }
+}
+.pulled .cardbox { position: relative; z-index: 1; }
+.pulled .receiptbox {
+  width: 94%;
+  height: auto;
+  margin: -14px auto 0;
+}
+.pulled .receipt {
+  height: auto;
+  padding: 34px 14px 30px;
+  border-radius: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  --tooth: 9px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    linear-gradient(#000 0 0) top / 100% 50.5% no-repeat;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    linear-gradient(#000 0 0) top / 100% 50.5% no-repeat;
+}
+.pulled .receipt__foot { margin-top: 0.9em; }
+
+/* ---------- below the wallet: till display and the story ---------- */
+
+.after {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  width: min(1100px, 100% - 3rem);
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+}
+
+.pole { container-type: inline-size; max-width: 30rem; }
+.vfd {
+  display: grid;
+  gap: 1.2cqw;
+  padding: 4.6cqw 5cqw 4cqw;
+  border: 2.4cqw solid #2c2f33;
+  border-radius: 3cqw;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 30%),
+    #06110f;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 4cqw rgba(116, 245, 214, 0.1),
+    0 0 0 1px #45494e,
+    0 4cqw 5cqw -2cqw rgba(0, 0, 0, 0.9);
+  color: var(--vfd);
+  font-family: "Doto", var(--mono);
+  font-weight: 900;
+  font-size: 7.3cqw;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 0 1.6cqw rgba(116, 245, 214, 0.55);
+}
+.vfd__line { display: block; min-height: 1.05em; }
+.vfd__line--amount { text-align: right; }
+.pole__neck {
+  width: 12cqw;
+  height: 5cqw;
+  margin: 0 auto;
+  border-radius: 0 0 1.4cqw 1.4cqw;
+  background: linear-gradient(90deg, #1b1d20, #3a3e43 45%, #1b1d20);
+  box-shadow: 0 2cqw 2.4cqw -1cqw rgba(0, 0, 0, 0.9);
+}
+
+.till__caption { max-width: 30rem; margin: 1.25rem 0 0; }
+.till__aside { max-width: 30rem; margin: 0.75rem 0 0; color: var(--ink-soft); }
+.till__aside:empty { display: none; }
+.till__source { margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--ink-soft); }
+
+.story h2,
+.soapbox h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 900;
+  font-stretch: 68%;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.story p { max-width: 62ch; margin: 1rem 0 0; }
+.story h3 {
+  margin: 2.25rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ticket);
+}
+.story ul { max-width: 62ch; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.story li { margin-top: 0.75rem; }
+.story li strong { font-weight: 800; }
+.story .sources { margin-top: 1.75rem; font-size: 0.875rem; color: var(--ink-soft); }
+
+.soapbox {
+  width: min(1100px, 100% - 3rem);
+  margin: clamp(4.5rem, 9vw, 7.5rem) auto 0;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px dashed rgba(242, 238, 229, 0.3);
+}
+.soapbox__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin-top: 1.5rem;
+}
+.soapbox p { margin: 0; }
+
+.foot {
+  width: min(1100px, 100% - 3rem);
+  margin: clamp(3.5rem, 7vw, 5.5rem) auto 0;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px dashed rgba(242, 238, 229, 0.3);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.foot p { max-width: 75ch; margin: 0 0 0.75rem; }
+
+.noscript { margin: 2rem; text-align: center; }
+
+/* ---------- phone layout ---------- */
+
+@media (max-width: 980px) {
+  .desk { display: none; }
+  .phone {
+    display: block;
+    width: min(27rem, 100% - 2rem);
+    margin: 1.75rem auto 0;
+  }
+  .top { width: min(27rem, 100% - 2rem); }
+  .lede { text-align: left; text-wrap: pretty; margin-left: 0; }
+  .after {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(27rem, 100% - 2rem);
+    margin-top: 2.5rem;
+  }
+  .soapbox,
+  .foot { width: min(27rem, 100% - 2rem); }
+  .soapbox__cols { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .slot__card,
+  .slots__rail.is-loop .slot { transition: none; }
+  .pulled__inner { animation: none; }
+}
