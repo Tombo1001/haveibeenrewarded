@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Written by tools/build-cards.mjs. Edit index.html and run it again. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sainsbury's Food to Order | Next customer's data, please</title>
+<meta name="description" content="On 15 December 2026 Sainsbury's said someone had got into its Food to Order website, the one that takes Christmas pre-orders. Names, email addresses, home addresses and phone numbers may have been accessed.">
+<link rel="canonical" href="https://haveibeenrewarded.com/sainsburys/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="haveibeenrewarded.com">
+<meta property="og:url" content="https://haveibeenrewarded.com/sainsburys/">
+<meta property="og:title" content="Sainsbury's Food to Order">
+<meta property="og:description" content="On 15 December 2026 Sainsbury's said someone had got into its Food to Order website, the one that takes Christmas pre-orders. Names, email addresses, home addresses and phone numbers may have been accessed.">
+<meta property="og:image" content="https://haveibeenrewarded.com/og/sainsburys.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open leather wallet under a yellow checkout divider that reads Next customer's data, please. One sleeve holds a parody Sainsbury's card with a sticker saying Christmas orders hacked. The other holds a till receipt listing the details involved.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://haveibeenrewarded.com/og/sainsburys.jpg">
+<meta name="theme-color" content="#131415">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd60a'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2.5' fill='%2315140f'/%3E%3Crect x='9' y='17' width='9' height='2' fill='%23ffd60a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="rail" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="divider">
+    <h1 class="divider__text">Next customer's data, please</h1>
+  </div>
+  <p class="lede">
+    Food shopping, hotel rooms and airport parking all worked for decades without a customer database. Then anyone
+    with a till, a front desk or a barrier decided they needed your name, address and habits on file. Here's how
+    that's going.
+  </p>
+</header>
+
+<main>
+
+  <!-- Desktop: the leather wallet with its flick-book of plastic sleeves -->
+  <section class="desk" aria-label="Wallet of cards">
+    <div class="wallet" id="wallet">
+      <div class="wallet__body" id="walletBody">
+        <div class="wallet__leather" aria-hidden="true"></div>
+        <div class="wallet__spine" aria-hidden="true"></div>
+        <!-- leaves are added by app.js -->
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="arrow" id="prevBtn" type="button" aria-label="Previous card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <nav class="tabs" id="tabs" aria-label="Cards"></nav>
+      <button class="arrow" id="nextBtn" type="button" aria-label="Next card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p class="hint">Drag a sleeve, side-scroll, or use the arrow keys.</p>
+  </section>
+
+  <!-- Phone: card slots in a leather panel, with the chosen card pulled out below -->
+  <section class="phone" aria-label="Wallet of cards">
+    <div class="slots" id="slots"></div>
+    <div class="pulled" id="pulled"></div>
+    <p class="hint">Tap a card, or swipe this one sideways. The pockets go round.</p>
+  </section>
+
+  <section class="after" id="after" aria-live="polite">
+    <div class="till">
+      <div class="pole">
+        <div class="vfd" role="img" id="vfd">
+          <span class="vfd__line" id="vfd1"></span>
+          <span class="vfd__line vfd__line--amount" id="vfd2"></span>
+        </div>
+        <div class="pole__neck" aria-hidden="true"></div>
+      </div>
+      <p class="till__caption" id="moneyCaption"></p>
+      <p class="till__aside" id="moneyAside"></p>
+      <p class="till__source" id="moneySource"></p>
+    </div>
+
+    <article class="story" id="story"></article>
+  </section>
+
+  <section class="soapbox">
+    <h2>The deal you were offered</h2>
+    <div class="soapbox__cols">
+      <p>
+        A loyalty card is a trade. You hand over your name, your address, your date of birth and a record of everything
+        you put in the basket. In return you get a few pence off cheese. The shop gets a profile of you that it can sell
+        advertising against for as long as it keeps it.
+      </p>
+      <p>
+        It keeps it for years. Then one morning an email arrives that begins “we take the security of your data
+        seriously”, and you learn which courier, caterer or forgotten website had a copy.
+      </p>
+      <p>
+        The papers are calling these AI hacks. Mostly it is people with better tools trying doors that were left
+        unlocked a long time ago. The tools are new. The unlocked doors are not.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>
+    <a href="https://haveibeenpwned.com/PwnedWebsites">Have I Been Pwned</a> listed 1,062 breached sites when this page
+    was last checked, on <span id="checkedOn"></span>. This wallet holds <span id="cardCount">six</span>.
+  </p>
+  <p>
+    This is a parody. It has nothing to do with any company named here. The card designs and slogans are made up, and
+    the names belong to their owners. What was taken, and what was not, comes from the companies' own statements as
+    reported in the linked sources.
+  </p>
+  <p class="foot__legal">
+    &copy; 2026 haveibeenrewarded.com. The name is a nod to Have I Been Pwned, which this site has nothing to do
+    with.
+  </p>
+</footer>
+
+<noscript><p class="noscript">This page needs JavaScript to open the wallet.</p></noscript>
+
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ Live at https://haveibeenrewarded.com/.
 
 ## Run it
 
-The site is plain HTML, CSS and JavaScript with no build step. Serve the folder with any web server.
+The site is plain HTML, CSS and JavaScript. Serve the folder with any web server.
 
 ```sh
 python3 -m http.server 8000
@@ -22,6 +22,7 @@ Every card is one entry in `data.js`. The rules are at the top of that file.
 - `money.listed` is true only for a company on a stock exchange.
 - Every claim needs a source link, and the company's own statement goes first where one exists.
 - A new card also needs a colour theme and one drawn mark in `styles.css`, under `.theme-<id>`.
+- Then build its page and take its share picture. Both are covered under "Card pages and share pictures".
 
 ## Facts and jokes
 
@@ -29,11 +30,31 @@ Every card is one entry in `data.js`. The rules are at the top of that file.
 - Everything else comes from the linked sources, last checked on 16 December 2026.
 - If something is wrong or out of date, open an issue with a link to the source.
 
-## Share image
+## Card pages and share pictures
 
-`og.png` is the 1200 by 630 picture that link previews show. It is a screenshot of the page itself, with the intro and
-controls hidden and a two-line caption added. X covers the bottom-left corner with a label showing the domain, so the
-caption sits bottom-right. Take it again if the first card or the headline changes.
+Every card has an address of its own, such as https://haveibeenrewarded.com/tesco/. The page opens with the wallet
+on that card, and a link to it shows that card's picture in a preview. Flicking through the wallet changes the
+address bar to match, so copying it always shares the card in view.
+
+Sites that draw link previews read the page without running any script, and a static host sends the same page
+whatever follows the `?`. So a tag such as `?card=tesco` or `?utm_source=x` cannot change the preview. Only a
+separate page can. Tags like those are still safe to add to a card's address, and the page ignores them.
+
+The folders `tesco/`, `mag/` and the rest are written by a script. Don't edit them by hand. After changing
+`index.html` or `data.js`, run:
+
+```sh
+node tools/build-cards.mjs
+```
+
+The pictures in `og/` are 1200 by 630 screenshots of the card pages. To take one again:
+
+1. Open the card's page in a browser window 1200 wide and 630 high.
+2. Add `tools/share-image.css` to the page. It hides the intro and controls and adds the caption.
+3. Save a screenshot as `og/<id>.jpg`.
+
+X lays a label with the domain over the bottom-left corner of the picture, so the caption sits bottom-right. The
+home page uses the first card's picture.
 
 ## Fonts
 

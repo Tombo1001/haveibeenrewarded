@@ -1,0 +1,33 @@
+/*
+ * Lays a card page out for its link preview picture. The site never loads this file.
+ * Open a card page in a 1200 by 630 window, add this stylesheet and take a screenshot. The README has the steps.
+ *
+ * X lays a label with the domain over the bottom-left corner of the picture, and on a phone that label covers more
+ * than half the width. So the caption sits bottom-right.
+ */
+html,
+body { overflow: hidden !important; }
+
+.lede,
+.controls,
+.hint,
+.phone,
+.after,
+.soapbox,
+.foot { display: none !important; }
+
+.top { width: 980px !important; padding-top: 26px !important; }
+.desk { padding-top: 30px !important; }
+.wallet { width: 980px !important; }
+
+body::before,
+body::after {
+  position: fixed;
+  right: 112px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 29px;
+  line-height: 1.22;
+}
+body::before { content: "They asked for your details."; top: 533px; color: var(--ink); }
+body::after { content: "Then came the breach."; top: 568px; color: var(--ticket); }

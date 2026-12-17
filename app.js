@@ -12,7 +12,12 @@
     kept: "SAFE, THEY SAY",
   };
 
-  let index = 0;
+  // A card has its own address, such as /tesco/, so a shared link opens on it.
+  const path = location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean);
+  const startAt = cards.findIndex((c) => c.id === path[path.length - 1]);
+  const siteRoot = new URL(startAt < 0 ? "./" : "../", location.href).pathname;
+
+  let index = Math.max(startAt, 0);
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -270,6 +275,12 @@
     const from = index;
     index = to;
     render(from);
+    // Keep the address bar on the card in view, so copying it shares that card.
+    try {
+      history.replaceState(null, "", siteRoot + cards[index].id + "/");
+    } catch (e) {
+      /* opened from a file, where the address can't change */
+    }
   }
 
   /* ---------- input: keys, side-scroll, drag ---------- */
