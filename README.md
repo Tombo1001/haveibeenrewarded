@@ -2,7 +2,7 @@
 
 A parody wallet of UK loyalty and account cards from companies that lost their customers' data. Flick through the cards. Each one opens to a till receipt of what was taken, and the display underneath shows what the company last made in profit.
 
-Live at https://tombo1001.github.io/haveibeenrewarded/ for now. It moves to haveibeenrewarded.com later.
+Live at https://haveibeenrewarded.com/.
 
 ## Run it
 
@@ -28,6 +28,12 @@ Every card is one entry in `data.js`. The rules are at the top of that file.
 - The slogans, stickers and card designs are made up. There are no real logos.
 - Everything else comes from the linked sources, last checked on 16 December 2026.
 - If something is wrong or out of date, open an issue with a link to the source.
+
+## Share image
+
+`og.png` is the 1200 by 630 picture that link previews show. It is a screenshot of the page itself, with the intro and
+controls hidden and a two-line caption added. X covers the bottom-left corner with a label showing the domain, so the
+caption sits bottom-right. Take it again if the first card or the headline changes.
 
 ## Fonts
 
