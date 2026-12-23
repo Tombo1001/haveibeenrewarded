@@ -168,6 +168,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .theme-tesco { --c1: #0b57ad; --c2: #e5242f; --c-ink: #fff; }
 .theme-sainsburys { --c1: #4b1f79; --c2: #f06c00; --c-ink: #fff; }
+.theme-fidelity { --c1: #1f7a34; --c2: #0b0f0c; --c-ink: #fff; }
+.theme-hl { --c1: #22306e; --c2: #6fc3e8; --c-ink: #fff; }
+.theme-hmrc { --c1: #00736b; --c2: #c8a064; --c-ink: #fff; }
 .theme-range { --c1: #17243f; --c2: #f58220; --c-ink: #fff; }
 .theme-homebase { --c1: #0d7541; --c2: #f7a51c; --c-ink: #fff; }
 .theme-wilko { --c1: #cf1420; --c2: #ffffff; --c-ink: #fff; }
@@ -306,6 +309,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: 50%;
   background: var(--c2);
 }
+/* cut-glass greens with one black shard, after the American firm's credit card */
+.theme-fidelity.card::before {
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 63' preserveAspectRatio='none'%3E%3Cpath fill='%233f9a3c' d='M0 0h22L0 20zM0 20l22 21H0z'/%3E%3Cpath fill='%2352ab47' d='M0 41h22L0 63z'/%3E%3Cpath fill='%232c8439' d='M22 0v41L0 20zM22 41v22H0z'/%3E%3Cpath fill='%23266f2f' d='M22 0h24L22 22zM22 41l24 22H22z'/%3E%3Cpath fill='%231c5e2b' d='M46 0v22H22zM22 22h24L22 41z'/%3E%3Cpath fill='%23124f27' d='M46 22v41L22 41zM46 0h22L46 22z'/%3E%3Cpath fill='%230d4423' d='M68 0v22H46zM46 22h22v20z'/%3E%3Cpath fill='%230a381d' d='M46 22l22 20v21H46zM68 0h32v11z'/%3E%3Cpath fill='%23072b16' d='M68 0l32 11v14L68 22z'/%3E%3Cpath fill='%230b0f0c' d='M68 22l32 3v38H68z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+/* a balance chart that ends badly */
+.theme-hl.card::before {
+  left: 6cqw;
+  top: 24.6cqw;
+  width: 34cqw;
+  height: 10.4cqw;
+  background: repeating-linear-gradient(90deg, var(--c2) 0 3.4cqw, transparent 3.4cqw 5.1cqw);
+  clip-path: polygon(0 74%, 15% 74%, 15% 60%, 30% 60%, 30% 44%, 45% 44%, 45% 26%, 60% 26%, 60% 0, 75% 0, 75% 58%, 90% 58%, 90% 86%, 100% 86%, 100% 100%, 0 100%);
+}
+/* the brown envelope, window and all */
+.theme-hmrc.card::before {
+  left: 6cqw;
+  top: 20.4cqw;
+  width: 27cqw;
+  height: 15.4cqw;
+  border-radius: 0.6cqw;
+  background:
+    linear-gradient(#2c2a26, #2c2a26) 4cqw 8.4cqw / 7.4cqw 0.6cqw no-repeat,
+    linear-gradient(#2c2a26, #2c2a26) 4cqw 10cqw / 5.2cqw 0.6cqw no-repeat,
+    linear-gradient(#f3efe4, #f3efe4) 2.8cqw 7.2cqw / 12cqw 5.4cqw no-repeat,
+    linear-gradient(170deg, color-mix(in oklab, var(--c2), white 14%), var(--c2) 60%, color-mix(in oklab, var(--c2), black 14%));
+  box-shadow: 0 0.6cqw 1.2cqw -0.2cqw rgba(0, 0, 0, 0.5);
+}
 .theme-range.card::before {
   inset: 0 0 auto 0;
   height: 3.6cqw;
@@ -386,6 +417,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .theme-mag .card__brand { font-size: 9.6cqw; top: 6.4cqw; }
 .theme-sainsburys .card__brand { font-size: 10.2cqw; top: 6.2cqw; }
+.theme-hl .card__brand { width: 48cqw; font-size: 8.6cqw; line-height: 0.96; }
 .theme-range .card__brand { top: 7.4cqw; }
 .theme-range .card__scheme { top: 8.8cqw; }
 .theme-wilko .card__brand { font-stretch: 100%; font-weight: 800; letter-spacing: -0.04em; }
@@ -726,7 +758,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform 0.5s var(--ease-out), opacity 0.3s;
 }
 .slots__rail.is-loop .slot.is-away { opacity: 0; pointer-events: none; }
+.slot__name,
+.slot__scheme { white-space: nowrap; }
 .slot__name { font-size: 1.2rem; font-weight: 900; font-stretch: 72%; line-height: 1; }
+.theme-hl .slot__name { font-size: 1rem; }
 .slot__scheme { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .slot[aria-pressed="true"] .slot__card { translate: 0 -10px; padding-bottom: 10px; bottom: -1px; filter: none; }
 
@@ -884,4 +919,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .slot__card,
   .slots__rail.is-loop .slot { transition: none; }
   .pulled__inner { animation: none; }
+}
+
+@media (max-width: 340px) {
+  .slot__card { padding-inline: 10px; }
+  .slot__scheme { letter-spacing: 0.03em; }
 }

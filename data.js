@@ -1,5 +1,6 @@
 /*
- * Every fact here comes from a linked source, read on 16 December 2026.
+ * Every fact here comes from a linked source. The Fidelity, Hargreaves Lansdown and HMRC sources were read on
+ * 23 December 2026, the rest on 16 December 2026.
  * Rules for adding a card:
  *   - `rows` lists only what the reports name. status is one of:
  *       "taken"  the company says it was accessed
@@ -32,7 +33,7 @@ const CDS_SOURCES = [
   },
 ];
 
-window.CHECKED_ON = "16 December 2026";
+window.CHECKED_ON = "23 December 2026";
 
 window.CARDS = [
   {
@@ -163,6 +164,204 @@ window.CARDS = [
       source: {
         label: "Sainsbury's preliminary results 2025/26",
         url: "https://corporate.sainsburys.co.uk/news/press-releases/preliminary-results-for-the-52-weeks-ended-28-february-2026/",
+      },
+    },
+  },
+
+  {
+    id: "fidelity",
+    name: "Fidelity",
+    scheme: "Personal Investing",
+    slogan: "Copied in high fidelity.",
+    sticker: "Via email platform",
+    stickerDate: "Dec 2026",
+    number: "1969 1980 2312 2026",
+    receipt: {
+      store: "FIDELITY",
+      where: "UK PERSONAL INVESTING",
+      via: "VIA CUSTOMER EMAIL PLATFORM",
+      date: "23/12/26",
+      rows: [
+        { item: "NAME", status: "taken" },
+        { item: "EMAIL ADDRESS", status: "taken" },
+        { item: "DATE OF BIRTH", status: "taken" },
+        { item: "POSTCODE", status: "taken" },
+        { item: "MONEY + INVESTMENTS", status: "kept" },
+      ],
+      count: "NOT DISCLOSED",
+    },
+    story: {
+      title: "Fidelity's mailing list",
+      body: [
+        "Fidelity International says an unauthorised third party obtained the names, email addresses, dates of birth and postcodes of some of its UK Personal Investing customers.",
+        "The details came from a platform it uses to email customers. Fidelity says that is separate from the platforms that manage investments, that money and investments are safe, and that it removed the access immediately. It has not said how many customers were affected, or whether an outside supplier ran the email platform.",
+        "Its workplace pension and adviser businesses were not affected. An investment firm does need to know how old you are. Its notice does not say why the system that sends the emails held dates of birth.",
+        "This is Fidelity International, which runs fidelity.co.uk. It has been independent of the American firm Fidelity Investments since 1980, and this breach was not at the American firm. The green on this card is a nod to the American firm's credit card.",
+      ],
+      earlier: [],
+      sources: [
+        {
+          label: "Fidelity's own notice",
+          url: "https://www.fidelity.co.uk/customer-communication/",
+        },
+        {
+          label: "Computing, 23 December 2026",
+          url: "https://www.computing.co.uk/news/2026/security/fidelity-data-breach-exposes-uk-customer-details",
+        },
+        {
+          label: "Fidelity on its split from the US firm",
+          url: "https://investment-trusts.fidelity.co.uk/about/",
+        },
+        {
+          label: "Financial Administration Services Limited accounts for 2025",
+          url: "https://find-and-update.company-information.service.gov.uk/company/01629709/filing-history",
+        },
+      ],
+    },
+    money: {
+      listed: false,
+      line1: "FIDELITY UK PROFIT",
+      line2: "£88,568,000",
+      caption:
+        "Profit after tax for 2025 at FIL Holdings (UK) Limited, Fidelity International's UK holding company, on turnover of £1,219.5m. Fidelity International is not on the stock market. Its management and members of its founding family own most of it.",
+      aside:
+        "Financial Administration Services Limited, the part of that group that issues the fidelity.co.uk website, made a loss of £29.2m in the same year.",
+      source: {
+        label: "FIL Holdings (UK) Limited accounts for 2025, Companies House",
+        url: "https://find-and-update.company-information.service.gov.uk/company/06737476/filing-history",
+      },
+    },
+  },
+
+  {
+    id: "hl",
+    name: "Hargreaves Lansdown",
+    scheme: "Client",
+    slogan: "Your data, now diversified.",
+    sticker: "NI numbers obtained",
+    stickerDate: "Dec 2026",
+    number: "1981 0000 0912 2026",
+    receipt: {
+      store: "HARGREAVES LANSDOWN",
+      where: "CLIENT DATA",
+      via: "CAUSE NOT DISCLOSED",
+      date: "09/12/26",
+      rows: [
+        { item: "NAME + DATE OF BIRTH", status: "taken" },
+        { item: "NATIONAL INSURANCE NUMBER", status: "taken" },
+        { item: "CONTACT INFORMATION", status: "taken" },
+        { item: "BALANCES OF HOLDINGS", status: "taken" },
+        { item: "BANK ACCOUNT DETAILS", status: "kept" },
+        { item: "COPIES OF ID DOCUMENTS", status: "kept" },
+        { item: "PASSWORD", status: "kept" },
+      ],
+      count: "NOT DISCLOSED",
+    },
+    story: {
+      title: "Hargreaves Lansdown's client files",
+      body: [
+        "On 9 December 2026 the investment platform Hargreaves Lansdown confirmed that an unauthorised third party had obtained some client data. Its own update lists names, dates of birth, National Insurance numbers, contact information and account information such as balances of holdings.",
+        "It says client money and investments are safe, and that it has “found no evidence” that bank account details, copies of identity documents or passwords were obtained. It says the incident is “contained and resolved”. It has not said how many clients were affected or how it happened.",
+        "The company told MoneySavingExpert that anyone it has contacted was affected, and that former customers may be among them. It is offering 12 months of free credit monitoring. You can change a password, but a date of birth stays with you.",
+        "Unlike a supermarket, an investment firm has to know who you are. This card is here because of what was taken, and not because the firm had no reason to hold it.",
+      ],
+      earlier: [],
+      sources: [
+        {
+          label: "Hargreaves Lansdown's own update, reviewed 21 December 2026",
+          url: "https://www.hl.co.uk/status",
+        },
+        {
+          label: "MoneySavingExpert, updated 23 December 2026",
+          url: "https://www.moneysavingexpert.com/news/2026/12/hargreaves-lansdown-cyber-attack/",
+        },
+        {
+          label: "ITV News, 9 December 2026",
+          url: "https://www.itv.com/news/2026-12-09/investment-giant-hargreaves-lansdown-hit-by-cyber-attack",
+        },
+      ],
+    },
+    money: {
+      listed: false,
+      line1: "HL GROUP PROFIT",
+      line2: "£283,900,000",
+      caption:
+        "Statutory profit after tax for the year to 30 June 2026, on revenue of £992.0m. Hargreaves Lansdown left the stock market in 2025. CVC, Nordic Capital and the Abu Dhabi Investment Authority own it.",
+      aside:
+        "The same report lists cyber security as a risk, and says evolving threats “could compromise client, colleague and business information”.",
+      source: {
+        label: "Hargreaves Lansdown annual report 2026",
+        url: "https://dam.hl.uk/AssetLink/04502d6dr728jwgtk2x8qa5m5ti5k88n/HL-Annual-Report-2026.pdf",
+      },
+    },
+  },
+
+  {
+    id: "hmrc",
+    name: "HMRC",
+    scheme: "Taxpayer",
+    slogan: "Losing data doesn't have to be taxing.",
+    sticker: "Patch out since 2017",
+    stickerDate: "Hacked 2023",
+    number: "8500 0001 1812 2026",
+    receipt: {
+      store: "HMRC",
+      where: "CALL CENTRE CONTACT RECORDS",
+      via: "HACKED SEPT-OCT 2023",
+      date: "18/12/26",
+      rows: [
+        { item: "NAME", status: "taken" },
+        { item: "ADDRESS", status: "taken" },
+        { item: "DATE + TIME OF CONTACT", status: "taken" },
+        { item: "NI NUMBER (ONE PERSON)", status: "taken" },
+        { item: "TAX ACCOUNTS", status: "kept" },
+      ],
+      count: "8,500,001",
+    },
+    story: {
+      title: "HMRC and the patch from 2017",
+      body: [
+        "On 1 September 2023 a hacker got into an HMRC server through a flaw that had a fix available since October 2017. They took contact records for 8,500,001 people, which held names, addresses and the date and time each person had been in touch. For one person they also got a date of birth and National Insurance number.",
+        "The public found out on 18 December 2026, when the data protection regulator, the Information Commission (ICO), published a formal reprimand. It found that HMRC had broken data protection law from May 2018 to December 2024. HMRC was warned about the flaw in March 2023 and decided not to patch it, because it expected to leave that data centre by the end of the year. Its own policy said high-risk fixes “MUST be applied” within 30 days.",
+        "HMRC did not spot the theft. The National Cyber Security Centre tipped it off in January 2024, and HMRC reported it to the regulator that February. It did not tell the people affected. The regulator called the data low risk, found no evidence of actual harm, and made no finding that HMRC should have told them. The MP Robert Jenrick has called it a cover-up, which HMRC denies.",
+        "HMRC accepts the findings in full. It says no tax accounts were accessed, it has found no evidence of fraud or financial loss linked to the incident, and it fixed the flaw in 2024. A Clubcard is optional. This one is not.",
+      ],
+      earlier: [
+        {
+          when: "October 2007",
+          what: "HMRC lost two CDs in the post holding the details of every UK family claiming child benefit, about 25 million people. They included names, addresses, children's dates of birth, parents' National Insurance numbers and bank details. HMRC's chairman resigned.",
+          source: {
+            label: "Information Commissioner's Office",
+            url: "https://ico.org.uk/for-the-public/ico-40/loss-of-uk-child-benefit-data/",
+          },
+        },
+      ],
+      sources: [
+        {
+          label: "HMRC's own response, 18 December 2026",
+          url: "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident",
+        },
+        {
+          label: "The regulator's reprimand, 18 December 2026",
+          url: "https://ico.org.uk/media2/wsuewlip/hmrc-reprimand.pdf",
+        },
+        {
+          label: "BBC News, 22 December 2026",
+          url: "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo",
+        },
+      ],
+    },
+    money: {
+      listed: false,
+      line1: "TAX REVENUE",
+      line2: "£966,400,000,000",
+      caption:
+        "HMRC makes no profit. This is the total tax revenue it raised in the year to 31 March 2026, and it goes to pay for public services. It includes £202.2bn of National Insurance contributions and £3.0bn of fines and penalties.",
+      aside:
+        "The same report says HMRC told the regulator about 16 personal data breaches in the year, potentially affecting 2,009 customers.",
+      source: {
+        label: "HMRC annual report and accounts 2025 to 2026",
+        url: "https://assets.publishing.service.gov.uk/media/6a4f66c406e7256c331df8a2/HMRC_annual_report_and_accounts_2025_to_2026.pdf",
       },
     },
   },

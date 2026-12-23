@@ -1,6 +1,6 @@
 # Have I been rewarded?
 
-A parody wallet of UK loyalty and account cards from companies that lost their customers' data. Flick through the cards. Each one opens to a till receipt of what was taken, and the display underneath shows what the company last made in profit.
+A parody wallet of UK loyalty and account cards from companies that lost their customers' data, plus one from HMRC. Flick through the cards. Each one opens to a till receipt of what was taken, and the display underneath shows what the company last made in profit, or for HMRC what it raised in tax.
 
 Live at https://haveibeenrewarded.com/.
 
@@ -27,7 +27,8 @@ Every card is one entry in `data.js`. The rules are at the top of that file.
 ## Facts and jokes
 
 - The slogans, stickers and card designs are made up. There are no real logos.
-- Everything else comes from the linked sources, last checked on 16 December 2026.
+- Everything else comes from the linked sources, last checked on 23 December 2026 for Fidelity, Hargreaves Lansdown and
+  HMRC, and on 16 December 2026 for the rest.
 - If something is wrong or out of date, open an issue with a link to the source.
 
 ## Card pages and share pictures
